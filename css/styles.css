@@ -49,7 +49,11 @@ header {
   }
   .main-nav ul {
     display: flex;
+    align-items:center;
+    justify-content: flex-end
     list-style: none;
+    margin: 0;
+    padding: O;
 }
 .main-nav ul li a {
     color: #C9AA7D;
@@ -96,7 +100,7 @@ header {
 
 .btn.primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(255, 107, 60, 0.3);
+  box-shadow: 0 8px 16px rgba(138, 106, 90, 0.3);
 }
 
 .btn.outline {
@@ -121,24 +125,24 @@ header {
 
 .stat {
   flex: 0 1 140px;
-  background: rgba(#E8C9C5, 0.15);
+  background: rgba(232, 201, 197, 0.15);
   border-radius: 10px;
   padding: 1rem 0.8rem;
   text-align: center;
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(#C9AA7D, 0.2);
+  border: 1px solid rgba(201, 170, 125, 0.2);
 }
 
 .stat-number {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #8A6A5A;
+  color: #292321;
   margin-bottom: 0.3rem;
 }
 
 .stat-label {
   font-size: 0.8rem;
-  color: #E8C9C5;
+  color: #8a6a5a;
   opacity: 0.95;
 }
 
@@ -150,11 +154,11 @@ header {
 
 .carousel {
   position: relative;
-  max-width: 900px;
+  max-width: 100%;
   margin: 1.5rem auto 0;
   overflow: hidden;
   border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(41, 35, 33, 0.08);
 }
 
 .carousel-track {
@@ -181,8 +185,8 @@ header {
   right: 0;
   margin: 0;
   padding: 0.8rem;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
+  background: rgba(41, 35, 33, 0.5);
+  color: #f7f3ed;
   font-weight: 600;
 }
 
@@ -190,20 +194,20 @@ header {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(247, 223, 237, 0.8);
   border: none;
   width: 40px;
   height: 40px;
   border-radius: 50%;
   cursor: pointer;
   font-size: 1rem;
-  color: #333;
+  color: #292321;
   transition: background 0.3s ease;
 }
 
 .carousel-btn:hover {
-  background: #E8A0BF;
-  color: #fff;
+  background: #C9AA7D;
+  color: #292321;
 }
 
 .carousel-btn.prev {
@@ -225,7 +229,7 @@ header {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ccc;
+  background: #D8C4B5;
   cursor: pointer;
   border: none;
   padding: 0;
@@ -233,7 +237,7 @@ header {
 }
 
 .carousel-dot.active {
-  background: #E8A0BF;
+  background: #8A6A5A;
 }
 /* Ajustes de botones y stats SUPERPUESTOS dentro del carrusel */
 .carousel .hero-content {
@@ -248,7 +252,14 @@ header {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.35); /* oscurece la imagen para que se lea el texto */
+  /*agregar para eviter que atrape los botones del clic*/
+  pointer-events:none;
+  background: rgba(41, 35, 33, 0.35); /* oscurece la imagen para que se lea el texto */
+}
+
+.carousel .hero-content a,
+.carousel .hero-content button {
+  pointer-events: auto; 
 }
 
 .carousel .hero-actions {
@@ -260,39 +271,41 @@ header {
 }
 
 .carousel .btn.primary {
-  background: linear-gradient(45deg, #E8A0BF, #f3c6da);
-  color: #fff;
+  background: linear-gradient(45deg, #8A6A5A, #C9AA7D);
+  color: #F7F3ED;
 }
 
 .carousel .btn.outline {
-  border: 2px solid #fff;
-  color: #fff;
+  border: 2px solid #F7F3ED;
+  color: #F7F3ED;
 }
 
 .carousel .btn.outline:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(247, 243, 237, 0.15);
 }
 
 .carousel .stat {
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(247, 243, 237, 0.15);
+  border: 1px solid rgba(247, 243, 237, 0.3);
   backdrop-filter: blur(8px);
 }
 
 .carousel .stat-number {
-  color: #fff;
+  color: #f7F3ED;
 }
 
 .carousel .stat-label {
-  color: #f1f5f9;
+  color: #E8C9C5;
 }
 /* Projects */
 .projects {
-  padding:3rem 0;
+  padding:3rem 2rem;
+  background: LavenderBlush;
 }
 
 .lead {
   color:var(--#8A6A5A);
+  font-family: "Anton", sans-serif;
 }
 
 .project-cards {
@@ -357,9 +370,9 @@ header {
 
 /* Newsletter */
 .newsletter {
-  padding:2rem 0;
+  padding:1rem 2rem;
   background:linear-gradient(90deg, var(--#8A6A5A) 0%, var(--#C9AA7D) 100%);
-  color:#F7F3ED;
+  color:#886e47;
 }
 
 .newsletter-inner {
@@ -380,17 +393,32 @@ header {
   border-radius:8px;
   border:none;
   outline:none;
+  background: LavenderBlush;
 }
+
+.subscribe-form submit[
+
+]
 
 .form-message {
   margin-top:0.6rem;
 }
 
-footer {
+footer .Contacto {
     width: 100%;
     display: block;
+    backround-color : #e8c9c5
+    padding: 40px 0px;
+    text-align: center;
 }
-
+ .footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  text-align: center;
+  }
 .footer-social {
     width: 100%;
     background-color: #E8C9C5;
